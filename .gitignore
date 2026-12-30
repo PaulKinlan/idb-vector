@@ -105,13 +105,3 @@ dist
 
 # Python bytecode from tools/*.py and tests/python (imported, not just executed)
 __pycache__/
-
-# Beads / Dolt files (added by bd init)
-.dolt/
-*.db
-.beads-credential-key
-.beads/proxieddb/
-
-# bd's two-level cooperative gate flock names (beside .beads and the Dolt root, e.g. .beads.gate.lock).
-# They are flock names, never deleted, so they are ignored rather than removed.
-*.gate.lock*

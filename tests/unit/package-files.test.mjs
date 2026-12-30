@@ -26,9 +26,9 @@ const repoRoot = resolve('.');
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 
 // Repository-internal trees no entry point reads at runtime: the demo site and its vendored model,
-// runtime and corpus bytes, the test/tool/report trees, the research corpus, and the tracked agent
-// and bead state. A published package needs none of them.
-const REPO_INTERNAL = ['tests/', 'tools/', 'reports/', 'demo/', 'docs/', 'research/', 'test-harness/', '.beads/', '.agents/', '.claude/', '.codex/'];
+// runtime and corpus bytes, the test/tool/report trees, and the research corpus. A published
+// package needs none of them.
+const REPO_INTERNAL = ['tests/', 'tools/', 'reports/', 'demo/', 'docs/', 'research/', 'test-harness/'];
 
 // npm includes these in every tarball whatever "files" says, so they are part of the expected set
 // even though listing them is redundant.
