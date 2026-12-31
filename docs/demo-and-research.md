@@ -44,7 +44,7 @@ The report analyzes IndexedDB access patterns, HNSW, WebGPU, and embedding aniso
    ```sh
    npm ci && npm run build:research
    ```
-   - Uses committed **marked 17.0.4** (a build-only `devDependency`); `research/index.html` is self-contained with no runtime JavaScript or external dependencies.
+   - Uses committed **marked 18.3.0** (a build-only `devDependency`); `research/index.html` is self-contained with no runtime JavaScript or external dependencies.
    - Publication notes and styles live in [`tools/build-research.mjs`](../tools/build-research.mjs).
    - The [GitHub Pages workflow](../.github/workflows/pages.yml) rebuilds the report, checks `git diff --exit-code -- research/index.html`, and publishes `/research/` alongside `/demo/`.
 3. Verify the rendered report in Chromium (raw-CDP helper):

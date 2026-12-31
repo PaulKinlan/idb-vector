@@ -16,6 +16,7 @@
 // by matching `research` inside `import ... from '../lib/research-link-policy.mjs'` in a sibling
 // suite, so a change to the driver was reported as covered by a test that never touches it.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import test from 'node:test';
@@ -49,6 +50,15 @@ const probedPaths = quotedUrlPaths(driverSection(
 const fileFor = (urlPath) => (urlPath.endsWith('/') ? `${urlPath.slice(1)}index.html` : urlPath.slice(1));
 const isServed = (repoPath) => servedFiles.includes(`/${repoPath}`)
   || servedDirs.some((dir) => `/${repoPath}`.startsWith(dir));
+
+test('publication docs match the pinned parser and the committed research page', () => {
+  const report = read('reports/research-publication.md');
+  for (const doc of [read('README.md'), read('docs/demo-and-research.md'), report]) {
+    assert.equal(doc.match(/marked`? (\d+\.\d+\.\d+)/)?.[1], pkg.devDependencies.marked);
+  }
+  const hash = createHash('sha256').update(read('research/index.html')).digest('hex');
+  assert.ok(report.includes(`Current \`research/index.html\` SHA-256: \`${hash}\``));
+});
 
 test('both research commands name the driver, and the gated one carries its own bound', () => {
   // The README tells a publisher to verify the report with this command and nothing else, so the

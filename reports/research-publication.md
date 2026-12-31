@@ -3,8 +3,10 @@
 ## Scope
 
 Generated `research/index.html` from `research/architecture.md` with pinned build-only
-`marked` 17.0.4. The resulting document contains its own CSS and no runtime JavaScript,
+`marked` 18.3.0. The resulting document contains its own CSS and no runtime JavaScript,
 fonts or external assets. Regenerate with `npm ci && npm run build:research`.
+Current `research/index.html` SHA-256: `5c4a27fce39046c5d506c99d86ee48969cc03723f6f7b89b9367593a64dc68ee`.
+
 The Pages workflow regenerates and checks the committed output, then stages research
 alongside the existing demo and library. No runtime library or demo code changed.
 
@@ -73,11 +75,10 @@ RESEARCH_URL=https://paulkinlan.github.io/idb-vector/research/ \
 Actual Chromium 155.0.8059.39 (a newer build than the 152.0.7977.82 of the local run) over
 raw CDP, no local server involved for the page under test:
 
-- **The served bytes are the committed bytes.** `curl` SHA-256 of the live
-  `/research/index.html` is `8360a1f6ac064873786bea14986348f297ad0cb6d67e27c6420b83b0368d0ea5`
-  and of the live `/research/architecture.md` is
-  `ee77a72e93509d78afde0108c246d05015dde531ec6aee1ba9ab569ebafd4f9a`; both equal the
-  committed files. The deployed page is not a stale or divergent build.
+- **The served bytes matched commit `ec1a9f6`.** The SHA-256 of the deployed
+  `/research/index.html` was `8360a1f6ac064873786bea14986348f297ad0cb6d67e27c6420b83b0368d0ea5`
+  and that of `/research/architecture.md` was
+  `ee77a72e93509d78afde0108c246d05015dde531ec6aee1ba9ab569ebafd4f9a`.
 - 66 citation occurrences preserved in order, 30 headings, eight tables and 53
   evidence-label spans present on the live document.
 - All 29 contents anchors clicked with real CDP pointer events; fragment and target

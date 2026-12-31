@@ -861,8 +861,8 @@ paged <code>getAll</code>), which means the cursor-vs-<code>getAll</code> choice
 796 ms:</p>
 <ul>
 <li>100k × 128 = 12.8M multiply-accumulates.</li>
-<li><code class="evidence">[measured]</code> VecLite&#39;s pure-JS baseline: 100k × 1536D = 153.6M MACs in <strong>1576 ms</strong> ⇒ <del>97M MACs/s.
-Scaling: 12.8M MACs ≈ **</del>130 ms** of pure arithmetic.</li>
+<li><code class="evidence">[measured]</code> VecLite&#39;s pure-JS baseline: 100k × 1536D = 153.6M MACs in <strong>1576 ms</strong> ⇒ ~97M MACs/s.
+Scaling: 12.8M MACs ≈ <strong>~130 ms</strong> of pure arithmetic.</li>
 <li>⇒ <strong>~666 ms of the 796 ms is IndexedDB read + structured-clone deserialisation of 100k nested
 <code>Array</code> objects — ~6.7 µs per record.</strong></li>
 <li>Cross-check against the baseline&#39;s <em>own</em> category-index numbers: 13.5 ms for 1,000 records ≈ 13.5 µs
