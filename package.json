@@ -48,6 +48,6 @@
     "url": "https://paul.kinlan.me/"
   },
   "devDependencies": {
-    "marked": "17.0.4"
+    "marked": "18.3.0"
   }
 }

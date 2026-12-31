@@ -125,7 +125,7 @@ flowchart LR
   - First load downloads ~35–39 MB (model + ONNX WASM runtime); **reloading the page still requires networking**.
   - See [demo/README.md](demo/README.md) for integrity verification and reproduction, and [demo/compute/README.md](demo/compute/README.md) for the separate JS/WASM-SIMD/WebGPU compute lab.
 - **Architecture Research Report:** [Read the HTML report](https://paulkinlan.github.io/idb-vector/research/) covering IndexedDB access patterns, HNSW, WebGPU, and anisotropy with evidence labels, citations, contradictions, and dated publication notes.
-  - Source lives in [`research/architecture.md`](research/architecture.md); rebuild self-contained `research/index.html` (via committed `marked 17.0.4`) with `npm ci && npm run build:research`.
+  - Source lives in [`research/architecture.md`](research/architecture.md); rebuild self-contained `research/index.html` (via committed `marked 18.3.0`) with `npm ci && npm run build:research`.
   - Verify in Chromium with `npm run test:research` (add `-- --links` for external citations) or the 300 s bounded `npm run gate:research`; screenshots and a JSON receipt go to `.cache/research-evidence/`.
 
 ## Documentation Index
